@@ -80,8 +80,20 @@
 
 ---
 
+## Updates / decisions in progress (Stephen, Dec 2026)
+
+- **Microphone candidate:** [Redback C0363](https://www.altronics.com.au/) dynamic cardioid mic — cheap, locally stocked, rugged enough for kid abuse. Replaces the SM58-style placeholder in §2. Still to confirm: output level and whether the UM2 preamp has enough gain.
+- **User controls (parent-only, hidden under the device):** replace the three separate controls in §1 with a **single USB-HID rotary encoder + push-button** module (e.g. a small "knob" board that enumerates as a HID device on the Pi). Interaction model:
+  - **Rotate** → master volume.
+  - **Press + rotate** → pitch shift, clamped to **−12 to +12 semitones**.
+  - **Long-press** → mute / un-mute (or power soft-toggle).
+  - Mounted on the underside so kids can't fiddle; parents reach under to tweak.
+- Implication: the DSP chain in §2 needs a tiny HID listener daemon that maps encoder events to the pitch-shifter and amp-volume stages.
+
 ## Open questions / things to discuss later
 
+- Does the Redback C0363 have enough output for the UM2's preamp, or do we need an inline booster (e.g. Cloudlifter clone)?
+- Which specific HID encoder board to use? Options: an Arduino Pro Micro / RP2040 flashed as an HID keyboard+consumer-control device, or an off-the-shelf "macro knob" (cheap on AliExpress). Pro Micro gives us full control over the event map.
 - Is the gooseneck actually tough enough for kids, or do we need the telescoping clutch version from day one?
 - Latency budget for the Pi 4 + USB interface + Rubber Band chain — is it under ~20 ms end-to-end? Worth prototyping before committing to this stack.
 - Do we want a "chipmunk / robot / monster / deep voice" selector on the back for variety, or stay strictly one-trick for simplicity?
